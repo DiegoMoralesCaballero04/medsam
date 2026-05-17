@@ -1,0 +1,17 @@
+Django==4.2.13
+python-dotenv==1.0.1
+torch==2.1.2
+torchvision==0.16.2
+numpy==1.26.4
+Pillow==10.3.0
+matplotlib==3.8.4
+scikit-learn==1.4.2
+pandas==2.2.2
+tqdm==4.66.4
+segment-anything==1.0
+transformers==4.40.2
+google-generativeai==0.5.4
+opencv-python-headless==4.9.0.80
+SimpleITK==2.3.1
+nibabel==5.2.1
+# MedSAM se instala con: pip install git+https://github.com/bowang-lab/MedSAM.git

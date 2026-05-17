@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+data/raw/
+data/masks/
+data/predictions_*.csv
+checkpoints/
+media/
+.claude/*

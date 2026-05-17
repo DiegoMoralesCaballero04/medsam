@@ -1,0 +1,30 @@
+{% extends "radiografias/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Dashboard</h1>
+  <p>Últimas 20 radiografías procesadas.</p>
+  <a class="btn" href="{% url 'radiografias:subir' %}">+ Subir radiografía</a>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Región</th><th>Etiqueta real</th><th>Máscara</th><th>Predicción Gemini</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for r in radiografias %}
+        <tr>
+          <td>{{ r.pk }}</td>
+          <td>{{ r.get_region_display }}</td>
+          <td>{{ r.etiqueta_real|default:"—" }}</td>
+          <td>{% if r.mascara.mascara %}✓{% else %}—{% endif %}</td>
+          <td>{% with p=r.predicciones.first %}{% if p %}{{ p.etiqueta_predicha }}{% else %}—{% endif %}{% endwith %}</td>
+          <td><a href="{% url 'radiografias:detalle' r.pk %}">ver</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6"><em>Aún no hay radiografías subidas.</em></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

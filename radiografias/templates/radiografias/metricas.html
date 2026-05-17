@@ -1,0 +1,16 @@
+{% extends "radiografias/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Métricas zero-shot — Gemini</h1>
+  {% if n %}
+    <p>Calculadas sobre <strong>{{ n }}</strong> radiografías con ground truth.</p>
+    <table>
+      <tr><th>Accuracy</th><td>{{ accuracy|floatformat:3 }}</td></tr>
+      <tr><th>Precision</th><td>{{ precision|floatformat:3 }}</td></tr>
+      <tr><th>Recall</th><td>{{ recall|floatformat:3 }}</td></tr>
+    </table>
+  {% else %}
+    <p><em>Aún no hay radiografías con etiqueta real y predicción.</em></p>
+  {% endif %}
+</div>
+{% endblock %}

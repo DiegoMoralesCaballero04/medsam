@@ -1,0 +1,29 @@
+name: radiografias
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.1.*
+  - torchvision=0.16.*
+  - pytorch-cuda=11.8   # quitar esta línea si no hay GPU NVIDIA
+  - numpy
+  - pillow
+  - matplotlib
+  - scikit-learn
+  - pandas
+  - tqdm
+  - jupyter
+  - pip:
+      - django==4.2.*
+      - python-dotenv
+      - segment-anything==1.0
+      - git+https://github.com/bowang-lab/MedSAM.git
+      - transformers==4.40.*
+      - google-generativeai==0.5.*
+      - opencv-python-headless
+      - SimpleITK
+      - nibabel

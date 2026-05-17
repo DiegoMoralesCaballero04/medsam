@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Radiografías · MedSAM + Gemini{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7fb; color: #222; }
+    header { background: #2b3a55; color: white; padding: 1rem 2rem; }
+    header a { color: #fff; margin-right: 1.5rem; text-decoration: none; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 1.5rem; }
+    img.radio { max-width: 100%; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .5rem; border-bottom: 1px solid #eee; text-align: left; }
+    .msg { padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    .msg.success { background: #e1f5e7; color: #1b5e20; }
+    .msg.error { background: #fce4e4; color: #b71c1c; }
+    button, .btn { background: #2b3a55; color: white; border: 0; padding: .5rem 1rem; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>MedSAM + Gemini</strong>
+    <a href="{% url 'radiografias:dashboard' %}">Dashboard</a>
+    <a href="{% url 'radiografias:subir' %}">Subir</a>
+    <a href="{% url 'radiografias:metricas' %}">Métricas</a>
+  </header>
+  <main>
+    {% if messages %}
+      {% for m in messages %}
+        <div class="msg {{ m.tags }}">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

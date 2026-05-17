@@ -1,0 +1,43 @@
+{% extends "radiografias/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Radiografía #{{ radiografia.pk }} — {{ radiografia.get_region_display }}</h1>
+  <p><strong>Etiqueta real:</strong> {{ radiografia.etiqueta_real|default:"—" }}</p>
+  <img class="radio" src="{{ radiografia.imagen.url }}" alt="radiografía">
+</div>
+
+<div class="card">
+  <h2>Segmentación MedSAM</h2>
+  {% if radiografia.mascara.mascara %}
+    <img class="radio" src="{{ radiografia.mascara.mascara.url }}" alt="máscara">
+    <p>BBox: {{ radiografia.mascara.bbox }} · Dice aprox.: {{ radiografia.mascara.dice_aprox|default:"—" }}</p>
+  {% else %}
+    <p><em>Aún no segmentada.</em></p>
+  {% endif %}
+  <form method="post" action="{% url 'radiografias:segmentar' radiografia.pk %}">
+    {% csrf_token %}<button>Generar máscara con MedSAM</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Clasificación zero-shot Gemini</h2>
+  <table>
+    <thead><tr><th>Fecha</th><th>Etiqueta</th><th>Confianza</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      {% for p in radiografia.predicciones.all %}
+        <tr>
+          <td>{{ p.creada_en|date:"d/m/Y H:i" }}</td>
+          <td>{{ p.etiqueta_predicha }}</td>
+          <td>{{ p.confianza|default:"—" }}</td>
+          <td><code>{{ p.respuesta_cruda|truncatechars:120 }}</code></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4"><em>Sin predicciones todavía.</em></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="{% url 'radiografias:clasificar' radiografia.pk %}">
+    {% csrf_token %}<button>Clasificar con Gemini</button>
+  </form>
+</div>
+{% endblock %}
