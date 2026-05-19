@@ -1,0 +1,66 @@
+[
+  {
+    "escenario": "recall_bajo",
+    "region": "mano",
+    "metricas_antes": {
+      "accuracy": 0.6,
+      "precision": 0.67,
+      "recall": 0.4
+    },
+    "analisis": "Región anatómica: mano. Total muestras evaluadas: 100 (TP=20, FP=10, FN=30, TN=40). Métricas: accuracy=0.600, precision=0.670, recall=0.400. Problemas identificados: recall bajo (0.40): el modelo pierde muchos positivos reales (FN=30, tasa_FN=60.0%); accuracy general baja (0.60); alta tasa de falsos negativos: el modelo no detecta imágenes incorrectamente posicionadas.",
+    "augmentaciones_elegidas": [
+      "HorizontalFlip",
+      "Rotate",
+      "Normalize",
+      "CLAHE"
+    ],
+    "metricas_despues": {
+      "accuracy": 0.6855,
+      "precision": 0.7634,
+      "recall": 0.5138,
+      "f1": 0.6142
+    }
+  },
+  {
+    "escenario": "precision_baja",
+    "region": "pie",
+    "metricas_antes": {
+      "accuracy": 0.7,
+      "precision": 0.58,
+      "recall": 0.88
+    },
+    "analisis": "Región anatómica: pie. Total muestras evaluadas: 100 (TP=35, FP=25, FN=5, TN=35). Métricas: accuracy=0.700, precision=0.580, recall=0.880. Problemas identificados: precisión baja (0.58): el modelo genera demasiadas falsas alarmas (FP=25, tasa_FP=41.7%); alta tasa de falsos positivos: el modelo confunde imágenes incorrectas con correctas.",
+    "augmentaciones_elegidas": [
+      "RandomBrightnessContrast",
+      "GaussNoise"
+    ],
+    "metricas_despues": {
+      "accuracy": 0.75,
+      "precision": 0.6181,
+      "recall": 0.9396,
+      "f1": 0.7456
+    }
+  },
+  {
+    "escenario": "ambas_metricas_bajas",
+    "region": "torax",
+    "metricas_antes": {
+      "accuracy": 0.55,
+      "precision": 0.43,
+      "recall": 0.38
+    },
+    "analisis": "Región anatómica: torax. Total muestras evaluadas: 100 (TP=15, FP=20, FN=25, TN=40). Métricas: accuracy=0.550, precision=0.430, recall=0.380. Problemas identificados: recall bajo (0.38): el modelo pierde muchos positivos reales (FN=25, tasa_FN=62.5%); precisión baja (0.43): el modelo genera demasiadas falsas alarmas (FP=20, tasa_FP=33.3%); accuracy general baja (0.55); alta tasa de falsos positivos: el modelo confunde imágenes incorrectas con correctas; alta tasa de falsos negativos: el modelo no detecta imágenes incorrectamente posicionadas.",
+    "augmentaciones_elegidas": [
+      "HorizontalFlip",
+      "RandomBrightnessContrast",
+      "Rotate",
+      "Normalize"
+    ],
+    "metricas_despues": {
+      "accuracy": 0.663,
+      "precision": 0.5212,
+      "recall": 0.5039,
+      "f1": 0.5124
+    }
+  }
+]

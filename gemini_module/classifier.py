@@ -11,7 +11,7 @@ from PIL import Image
 
 
 class GeminiClassifier:
-    def __init__(self, api_key: str, model_name: str = "gemini-1.5-flash"):
+    def __init__(self, api_key: str, model_name: str = "gemini-2.0-flash"):
         if not api_key:
             raise ValueError("Falta la GEMINI_API_KEY")
         genai.configure(api_key=api_key)

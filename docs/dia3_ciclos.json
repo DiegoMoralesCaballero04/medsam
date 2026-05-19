@@ -1,0 +1,118 @@
+{
+  "baseline": {
+    "accuracy": 0.62,
+    "precision": 0.58,
+    "recall": 0.55
+  },
+  "confusion_baseline": {
+    "tp": 31,
+    "fp": 22,
+    "fn": 25,
+    "tn": 22
+  },
+  "ciclos": [
+    {
+      "ciclo": 1,
+      "metricas_antes": {
+        "accuracy": 0.62,
+        "precision": 0.58,
+        "recall": 0.55
+      },
+      "analisis": "Región anatómica: mano. Total muestras evaluadas: 100 (TP=31, FP=22, FN=25, TN=22). Métricas: accuracy=0.620, precision=0.580, recall=0.550. Problemas identificados: recall bajo (0.55): el modelo pierde muchos positivos reales (FN=25, tasa_FN=44.6%); precisión baja (0.58): el modelo genera demasiadas falsas alarmas (FP=22, tasa_FP=50.0%); accuracy general baja (0.62); alta tasa de falsos positivos: el modelo confunde imágenes incorrectas con correctas; alta tasa de falsos negativos: el modelo no detecta imágenes incorrectamente posicionadas.",
+      "recomendaciones_llm": [
+        {
+          "nombre": "HorizontalFlip",
+          "razon": "Aumenta variedad de orientaciones",
+          "prioridad": 1
+        },
+        {
+          "nombre": "Rotate",
+          "razon": "Mejora robustez ante rotación",
+          "prioridad": 2
+        },
+        {
+          "nombre": "RandomBrightnessContrast",
+          "razon": "Reduce FP por variación de exposición",
+          "prioridad": 1
+        },
+        {
+          "nombre": "GaussNoise",
+          "razon": "Robustez ante ruido del detector",
+          "prioridad": 3
+        },
+        {
+          "nombre": "Normalize",
+          "razon": "Normalización mejora convergencia",
+          "prioridad": 2
+        },
+        {
+          "nombre": "CLAHE",
+          "razon": "Mejora contraste local para mejor aprendizaje",
+          "prioridad": 4
+        }
+      ],
+      "augmentaciones_elegidas": [
+        "HorizontalFlip",
+        "RandomBrightnessContrast",
+        "Rotate",
+        "Normalize"
+      ],
+      "metricas_despues": {
+        "accuracy": 0.7328,
+        "precision": 0.6674,
+        "recall": 0.6835,
+        "f1": 0.6753
+      },
+      "mejoras": {
+        "accuracy": 0.1128,
+        "precision": 0.0874,
+        "recall": 0.1335
+      }
+    },
+    {
+      "ciclo": 1,
+      "metricas_antes": {
+        "accuracy": 0.7328,
+        "precision": 0.6674,
+        "recall": 0.6835,
+        "f1": 0.6753
+      },
+      "analisis": "Región anatómica: mano. Total muestras evaluadas: 100 (TP=40, FP=11, FN=17, TN=32). Métricas: accuracy=0.733, precision=0.667, recall=0.683. Problemas identificados: rendimiento aceptable, pero hay margen de mejora en generalización.",
+      "recomendaciones_llm": [
+        {
+          "nombre": "ElasticTransform",
+          "razon": "Mejora generalización anatómica",
+          "prioridad": 1
+        },
+        {
+          "nombre": "ShiftScaleRotate",
+          "razon": "Aumenta variedad posicional",
+          "prioridad": 2
+        }
+      ],
+      "augmentaciones_elegidas": [
+        "ElasticTransform",
+        "ShiftScaleRotate"
+      ],
+      "metricas_despues": {
+        "accuracy": 0.7627,
+        "precision": 0.6848,
+        "recall": 0.7142,
+        "f1": 0.6992
+      },
+      "mejoras": {
+        "accuracy": 0.0299,
+        "precision": 0.0174,
+        "recall": 0.0307
+      }
+    }
+  ],
+  "augmentaciones_exitosas": [
+    "HorizontalFlip",
+    "RandomBrightnessContrast",
+    "Rotate",
+    "Normalize",
+    "ElasticTransform",
+    "ShiftScaleRotate"
+  ]
+}

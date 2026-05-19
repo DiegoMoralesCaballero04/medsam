@@ -38,8 +38,9 @@ RUN pip install -r /tmp/requirements.docker.txt
 # Código de la aplicación
 COPY . /app
 
-# Carpetas que serán volúmenes (las creamos por si arrancas sin volumen montado)
-RUN mkdir -p /app/data/raw /app/data/masks /app/checkpoints /app/media
+# Asegura permisos de ejecución en el entrypoint y crea carpetas de volúmenes
+RUN chmod +x /app/docker/entrypoint.sh \
+ && mkdir -p /app/data/raw /app/data/masks /app/checkpoints /app/media
 
 EXPOSE 8000
 
