@@ -162,7 +162,7 @@ def main():
                 img_path.name, "torax",
                 int(resultado["label"]) if exito else "",
                 resultado["confidence"] or "",
-                resultado["raw"][:300],
+                resultado["raw"][:500],
             ])
             f.flush()
             if exito:

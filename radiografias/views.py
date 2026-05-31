@@ -76,7 +76,15 @@ def clasificar(request, pk):
 
     classifier = GeminiClassifier(settings.GEMINI_API_KEY, settings.GEMINI_MODEL)
     prompt = prompt_posicion(radiografia.region)
-    resultado = classifier.classify(Path(radiografia.imagen.path), prompt)
+    try:
+        resultado = classifier.classify(Path(radiografia.imagen.path), prompt)
+    except Exception as exc:
+        msg = str(exc)
+        if "429" in msg or "ResourceExhausted" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
+            messages.error(request, "Cuota diaria de Gemini agotada (límite 20 req/día en free tier). Inténtalo mañana o añade una API key de pago.")
+        else:
+            messages.error(request, f"Error al clasificar: {exc}")
+        return redirect("radiografias:detalle", pk=pk)
 
     PrediccionGemini.objects.create(
         radiografia=radiografia,
