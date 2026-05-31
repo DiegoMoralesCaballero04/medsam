@@ -40,7 +40,11 @@ def segmentar(request, pk):
     # Import perezoso: el módulo carga pesos pesados y tarda en arrancar.
     from medsam_module.segmentation import MedSAMSegmenter
 
-    segmenter = MedSAMSegmenter.get_instance()
+    try:
+        segmenter = MedSAMSegmenter.get_instance()
+    except FileNotFoundError:
+        messages.error(request, "MedSAM no está disponible: falta el checkpoint. Descárgalo con scripts/download_medsam.sh")
+        return redirect("radiografias:detalle", pk=pk)
 
     bbox = None
     if hasattr(radiografia, "mascara") and radiografia.mascara.bbox:
@@ -95,12 +99,24 @@ def metricas(request):
     # Una predicción por radiografía (la más reciente)
     vistos = set()
     y_true, y_pred = [], []
+    filas = []
     for p in pares:
         if p.radiografia_id in vistos:
             continue
         vistos.add(p.radiografia_id)
-        y_true.append(int(p.radiografia.etiqueta_real))
-        y_pred.append(int(p.etiqueta_predicha))
+        real = int(p.radiografia.etiqueta_real)
+        pred = int(p.etiqueta_predicha)
+        y_true.append(real)
+        y_pred.append(pred)
+        filas.append({
+            "pk": p.radiografia_id,
+            "imagen": p.radiografia.imagen,
+            "region": p.radiografia.get_region_display(),
+            "real": real,
+            "pred": pred,
+            "confianza": p.confianza,
+            "ok": real == pred,
+        })
 
     if y_true:
         ctx = {
@@ -108,7 +124,8 @@ def metricas(request):
             "accuracy": accuracy_score(y_true, y_pred),
             "precision": precision_score(y_true, y_pred, zero_division=0),
             "recall": recall_score(y_true, y_pred, zero_division=0),
+            "filas": filas,
         }
     else:
-        ctx = {"n": 0}
+        ctx = {"n": 0, "filas": []}
     return render(request, "radiografias/metricas.html", ctx)

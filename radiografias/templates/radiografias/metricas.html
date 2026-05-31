@@ -4,13 +4,49 @@
   <h1>Métricas zero-shot — Gemini</h1>
   {% if n %}
     <p>Calculadas sobre <strong>{{ n }}</strong> radiografías con ground truth.</p>
-    <table>
-      <tr><th>Accuracy</th><td>{{ accuracy|floatformat:3 }}</td></tr>
-      <tr><th>Precision</th><td>{{ precision|floatformat:3 }}</td></tr>
-      <tr><th>Recall</th><td>{{ recall|floatformat:3 }}</td></tr>
+    <table style="width:auto; margin-bottom:0;">
+      <tr><th>Accuracy</th><td><strong>{{ accuracy|floatformat:3 }}</strong></td></tr>
+      <tr><th>Precision</th><td><strong>{{ precision|floatformat:3 }}</strong></td></tr>
+      <tr><th>Recall</th><td><strong>{{ recall|floatformat:3 }}</strong></td></tr>
     </table>
   {% else %}
     <p><em>Aún no hay radiografías con etiqueta real y predicción.</em></p>
   {% endif %}
 </div>
+
+{% if filas %}
+<div class="card">
+  <h2 style="margin-top:0;">Imágenes analizadas ({{ n }})</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Imagen</th>
+        <th>Región</th>
+        <th>Real</th>
+        <th>Predicho</th>
+        <th>Confianza</th>
+        <th>Resultado</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in filas %}
+      <tr style="background: {% if f.ok %}#f0fff4{% else %}#fff5f5{% endif %}">
+        <td>
+          {% if f.imagen %}
+            <img src="/media/{{ f.imagen }}" style="height:48px;width:48px;object-fit:cover;border-radius:4px;">
+          {% else %}—{% endif %}
+        </td>
+        <td>{{ f.region }}</td>
+        <td>{% if f.real == 1 %}<span style="color:#1b5e20">✓ Normal</span>{% else %}<span style="color:#b71c1c">✗ Anormal</span>{% endif %}</td>
+        <td>{% if f.pred == 1 %}<span style="color:#1b5e20">✓ Normal</span>{% else %}<span style="color:#b71c1c">✗ Anormal</span>{% endif %}</td>
+        <td>{% if f.confianza %}{{ f.confianza|floatformat:2 }}{% else %}—{% endif %}</td>
+        <td style="font-weight:bold">{% if f.ok %}<span style="color:#1b5e20">✓ Correcto</span>{% else %}<span style="color:#b71c1c">✗ Error</span>{% endif %}</td>
+        <td><a href="{% url 'radiografias:detalle' f.pk %}">ver</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
 {% endblock %}

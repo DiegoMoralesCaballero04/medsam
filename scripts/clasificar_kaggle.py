@@ -54,7 +54,16 @@ def cargar_labels() -> dict[str, int]:
 
 def extraer_retry_seconds(error_msg: str) -> int:
     m = re.search(r"retry.*?(\d+)\s*s", str(error_msg), re.IGNORECASE)
-    return int(m.group(1)) + 2 if m else 60
+    if m:
+        secs = int(m.group(1))
+        # Cap at 120s — anything larger is a daily quota exhausted, not a per-minute limit
+        return min(secs + 2, 120)
+    return 60
+
+
+def es_cuota_diaria_agotada(error_msg: str) -> bool:
+    msg = str(error_msg).lower()
+    return "quota" in msg and ("daily" in msg or "per day" in msg or "exceeded" in msg)
 
 
 def clasificar_con_retry(model, img_path: Path, prompt: str, max_reintentos: int = 5) -> dict:
@@ -76,7 +85,10 @@ def clasificar_con_retry(model, img_path: Path, prompt: str, max_reintentos: int
             msg = str(exc)
             if "429" in msg or "ResourceExhausted" in msg or "RESOURCE_EXHAUSTED" in msg:
                 espera = extraer_retry_seconds(msg)
-                print(f"\n   ⏳ Cuota agotada — esperando {espera}s antes de reintentar…", flush=True)
+                if es_cuota_diaria_agotada(msg) or espera >= 119:
+                    print(f"\n   ❌ Cuota diaria agotada. Reinicia mañana o usa otra API key.", flush=True)
+                    raise SystemExit(1)
+                print(f"\n   ⏳ Rate limit — esperando {espera}s antes de reintentar…", flush=True)
                 time.sleep(espera)
             else:
                 return {"raw": f"ERROR: {exc}", "label": False, "confidence": None}
